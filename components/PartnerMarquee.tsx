@@ -40,6 +40,7 @@ export function PartnerMarquee() {
           height={40}
           className={styles.logo}
           sizes="120px"
+          unoptimized
         />
       ) : (
         // fall back to a text wordmark until `partner.logo` (SVG) exists

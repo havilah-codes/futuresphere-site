@@ -1,3 +1,5 @@
+/* ---------- Blog inside existing `.gal` layout ---------- */
+
 .gal {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -6,31 +8,129 @@
   margin-top: 40px;
 }
 
-.ph {
+.post {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--card);
   min-height: 0;
+  color: var(--ink);
 }
 
-.big {
+/* ---------- `.big` featured post (left side) ---------- */
+
+.post.big {
   grid-column: span 2;
   grid-row: span 2;
 }
 
-.wide {
+.featured {
+  display: flex;
+  flex-direction: column;
+}
+
+.featuredImage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.featuredImage :global(img),
+.featuredImage :global(picture) {
+  object-fit: cover;
+}
+
+.featuredBody {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  background: var(--card);
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.excerpt {
+  color: var(--mute);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.readMore {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+  width: fit-content;
+  font-size: 0.95rem;
+}
+
+/* ---------- other images: image background + blog title overlay ---------- */
+
+.post.wide {
   grid-column: span 2;
 }
+
+.tileBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.tileOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(5, 24, 26, 0.78), rgba(5, 24, 26, 0.12) 55%, transparent);
+  pointer-events: none;
+}
+
+.tileBody {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  color: #eaf3ef; /* readable on darkened image */
+}
+
+.tileBody .readMore {
+  color: #eaf3ef;
+}
+
+.tileTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: inherit;
+}
+
+/* ---------- responsive (unchanged `.gal` rules) ---------- */
 
 @media (max-width: 900px) {
   .gal {
     grid-template-columns: 1fr 1fr;
   }
 
-  .big,
-  .wide {
+  .post.big,
+  .post.wide {
     grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post {
+    transition: none;
   }
 }

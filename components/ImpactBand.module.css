@@ -70,20 +70,22 @@
 
 .num {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* 2×2 on desktop as well: 10rem numbers don't fit four columns inside 1120px */
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   margin-top: 300px;
 }
 
 .num b {
   display: block;
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  /* enlarged stat numbers */
+  font-size: 5rem;
   letter-spacing: -0.045em;
   font-weight: 600;
   line-height: 1.1;
 }
 
-.num span {
+.num > div > span {
   color: var(--mute);
   font-size: 0.95rem;
 }

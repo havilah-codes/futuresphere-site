@@ -156,7 +156,7 @@ export const partnersLabel = "Working with";
 
 export const partners: Partner[] = [
   { name: "Impact Investors Foundation", logo: "/brands/iif.png" },
-  { name: "NITDA", logo: "/brands/nitda.png" },
+  { name: "NITDA", logo: "/brands/nitda-transparent.png" },
   { name: "StartupSouth", logo: "/brands/startupsouth.png" },
   { name: "SSEAN", logo: "/brands/ssean.png" },
 ];
@@ -416,6 +416,7 @@ export interface BlogPost {
 
 export const insideHub = {
   heading: "Inside the hub",
+  readMoreLabel: "Read More",
   posts: [
     {
       src: "/skills-training.webp",
