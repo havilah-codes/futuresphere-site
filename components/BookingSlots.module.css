@@ -1,0 +1,79 @@
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.slots button {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform var(--motion-fast, 160ms) var(--ease-pop, ease-out),
+    background var(--motion-base, 240ms) var(--ease-out, ease-out),
+    border-color var(--motion-base, 240ms) var(--ease-out, ease-out),
+    color var(--motion-base, 240ms) var(--ease-out, ease-out);
+}
+
+.slots button:hover:not(:disabled) {
+  border-color: var(--lime);
+}
+
+.slots button:active:not(:disabled) {
+  transform: scale(.96); /* press pop: .96 → 1 */
+}
+
+.slots button[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--lime-ink);
+}
+
+.slots button:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.status {
+  color: var(--mute);
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+/* status text cross-fade */
+@keyframes fs-status-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.statusInner {
+  display: inline-block;
+  animation: fs-status-fade var(--motion-base, 240ms) var(--ease-out, ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slots button {
+    transition: none;
+  }
+
+  .slots button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .statusInner {
+    animation: none;
+  }
+}

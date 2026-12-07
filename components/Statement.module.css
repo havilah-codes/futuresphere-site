@@ -1,0 +1,11 @@
+.stmt {
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  max-width: 26ch;
+}
+
+.muted {
+  color: var(--mute);
+}

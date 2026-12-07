@@ -1,0 +1,63 @@
+.row {
+  display: grid;
+  grid-template-columns: 170px 1fr 56px;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.95rem;
+  padding: 9px 0;
+}
+
+.duration {
+  text-align: right;
+  color: var(--mute);
+}
+
+.pb {
+  height: 6px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+.pb i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--lime);
+  border-radius: 9px;
+  transform: scaleX(var(--pct, 1));
+  transform-origin: left;
+  transition: transform var(--motion-reveal, 600ms) var(--ease-out, ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms); /* staggered 90ms */
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 110px 1fr 50px;
+  }
+}
+
+/* motion: bars fill from scaleX(0); labels fade in; triggered by `.pn`[data-in] */
+html[data-motion="ready"] [data-reveal]:not([data-in]) .pb i {
+  transform: scaleX(0);
+}
+
+html[data-motion="ready"] [data-reveal][data-in] .pb i {
+  transform: scaleX(var(--pct, 1));
+}
+
+html[data-motion="ready"] [data-reveal]:not([data-in]) .duration {
+  opacity: 0;
+}
+
+html[data-motion="ready"] [data-reveal][data-in] .duration {
+  opacity: 1;
+  transition: opacity var(--motion-reveal, 600ms) var(--ease-out, ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb i {
+    transition: none;
+    transform: scaleX(var(--pct, 1));
+  }
+}

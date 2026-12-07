@@ -1,0 +1,202 @@
+.ct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.lead {
+  margin-top: 12px;
+}
+
+.mute {
+  color: var(--mute);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field textarea {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  width: 100%;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--lime);
+  outline: 3px solid color-mix(in srgb, var(--lime) 30%, transparent);
+  outline-offset: 0;
+}
+
+.field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.err {
+  color: #c0362c;
+  font-size: 0.88rem;
+  font-weight: 400;
+  min-height: 1.1em; /* space reserved; nothing jumps */
+  display: grid;
+}
+
+.errText {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--motion-fast, 160ms) var(--ease-out, ease-out),
+    transform var(--motion-fast, 160ms) var(--ease-out, ease-out);
+}
+
+.err.hasError .errText {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .errText {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .err {
+    color: #f07568;
+  }
+}
+
+.ok {
+  background: var(--lime);
+  color: var(--lime-ink);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  justify-self: start;
+}
+
+/* check mark draws itself; then message fades in */
+.check {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.checkPath {
+  fill: none;
+  stroke: var(--lime-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0; /* drawn (no-JS / reduced final) */
+}
+
+.okText {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fs-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fs-ok-text {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-motion="ready"] .checkPath {
+  stroke-dashoffset: 24;
+  animation: fs-check-draw var(--motion-base, 240ms) var(--ease-out, ease-out) forwards;
+}
+
+html[data-motion="ready"] .okText {
+  opacity: 0;
+  transform: translateY(4px);
+  animation: fs-ok-text var(--motion-fast, 160ms) var(--ease-out, ease-out) forwards;
+  animation-delay: var(--motion-base, 240ms); /* check draws first */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="ready"] .checkPath {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  html[data-motion="ready"] .okText {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.submit {
+  justify-self: start;
+}
+
+.info {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.info b {
+  display: block;
+  font-weight: 500;
+}
+
+.info p {
+  color: var(--mute);
+}
+
+.map {
+  aspect-ratio: 16 / 10;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  font-size: 0.9rem;
+  padding: 16px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .ct {
+    grid-template-columns: 1fr;
+  }
+}

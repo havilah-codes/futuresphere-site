@@ -1,0 +1,255 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  background: rgba(5, 24, 26, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #eaf3ef;
+  transition:
+    background var(--motion-base, 240ms) var(--ease-out, ease-out),
+    border-color var(--motion-base, 240ms) var(--ease-out, ease-out);
+  animation: fs-nav-in var(--motion-nav, 500ms) var(--ease-out, ease-out); /* intro */
+}
+
+@keyframes fs-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px); /* -8px → 0 */
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* after 8px scroll: border + background strengthen */
+.nav[data-scrolled="true"] {
+  background: rgba(5, 24, 26, 0.9);
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--nav-height);
+}
+
+/* sliding lime underline (transform-only) */
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  height: 2px;
+  width: 1px;
+  background: var(--lime);
+  transform-origin: left;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--motion-base, 240ms) var(--ease-out, ease-out),
+    opacity var(--motion-fast, 160ms) var(--ease-out, ease-out);
+}
+
+/* 2px lime scroll-progress line along nav bottom */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--lime);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* active section highlight */
+.nl > a[aria-current="location"],
+.nl .dd > button[aria-current="location"] {
+  color: #fff;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.2rem;
+  text-decoration: none;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+}
+
+.logoImg {
+  height: 30px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.nl {
+  display: flex;
+  gap: 2px;
+  margin-right: 12px;
+  align-items: center;
+  position: relative;
+}
+
+.nl > a,
+.nl > div > button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #9bb4b0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nl > a:hover,
+.nl > div > button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.dd {
+  position: relative;
+}
+
+.dm {
+  /* rendered always; hidden + reverse-animates on close */
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  background: #0b2427;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 8px;
+  opacity: 0;
+  transform: translateY(4px) scale(.98); /* 4px + scale(.98→1); origin top left */
+  transform-origin: top left;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-fast, 160ms) var(--ease-out, ease-out),
+    transform var(--motion-fast, 160ms) var(--ease-out, ease-out),
+    visibility 0s linear var(--motion-fast, 160ms); /* reverse */
+}
+
+.dm[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--motion-fast, 160ms) var(--ease-out, ease-out),
+    transform var(--motion-fast, 160ms) var(--ease-out, ease-out),
+    visibility 0s; /* in */
+}
+
+.dm a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #cfe1dc;
+  font-size: 0.95rem;
+}
+
+.dm a:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .nl {
+    /* rendered always; slide down + fade in; reverse on close */
+    display: flex;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: #05181a;
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(-8px); /* slide down + fade */
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--motion-base, 240ms) var(--ease-out, ease-out),
+      transform var(--motion-base, 240ms) var(--ease-out, ease-out),
+      visibility 0s linear var(--motion-base, 240ms);
+  }
+
+  .open .nl {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--motion-base, 240ms) var(--ease-out, ease-out),
+      transform var(--motion-base, 240ms) var(--ease-out, ease-out),
+      visibility 0s;
+  }
+
+  .dm {
+    position: static;
+    border: 0;
+    padding: 0 0 0 12px;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .navCta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    animation: none;
+  }
+
+  .dm,
+  .dm[data-open="true"],
+  .nl,
+  .open .nl,
+  .underline {
+    transition: none;
+  }
+
+  .dm[data-open="true"],
+  .open .nl {
+    transform: none;
+  }
+}
+

@@ -1,0 +1,62 @@
+.close {
+  text-align: center;
+  padding: 128px 0;
+}
+
+.heading {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  max-width: 14ch;
+  margin: 0 auto 32px;
+}
+
+.cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.line {
+  display: block;
+}
+
+/* slow sheen sweep on hover (primary CTA) */
+.sheenButton {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheenButton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheenButton:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s var(--ease-out); /* slow sheen */
+  }
+}
+
+.sheenButton:active {
+  transform: scale(.98); /* press state */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheenButton::after {
+    display: none;
+  }
+
+  .sheenButton:active {
+    transform: none;
+  }
+}

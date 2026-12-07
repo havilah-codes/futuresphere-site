@@ -1,26 +1,224 @@
 @import "tailwindcss";
 
+/* ==================================================================
+   FutureSphere Business & Innovation Hub — global design tokens
+   Light/dark sections alternate deliberately; `.dark` / `.light`
+   classes redefine the variables per section. No theme toggle.
+   ================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --lime: #8dc63f;
+  --lime-ink: #0a2a10; /* dark text on lime */
+  --lime-hover: #a0d655;
+
+  /* Wave / ribbon gradient: lime → teal → deep teal */
+  --wave-1: #8dc63f;
+  --wave-2: #3fb6b0;
+  --wave-3: #1d6f78;
+
+  /* Night teal */
+  --night: #05181a;
+  --night-card: #0b2427;
+
+  /* Type */
+  --font-sans: var(--font-geist-sans, "Geist", "Segoe UI", system-ui, -apple-system, sans-serif);
+  --font-mono: var(--font-geist-mono, ui-monospace, monospace);
+
+  /* Layout */
+  --max-width: 1120px;
+  --gutter: 24px;
+  --section-pad: 112px;
+  --section-pad-mobile: 72px;
+  --nav-height: 64px;
+
+  /* Shared section tokens (redefined by .dark / .light) */
+  --bg: var(--night);
+  --ink: #eaf3ef;
+  --mute: #9bb4b0;
+  --line: rgba(255, 255, 255, 0.12);
+  --card: var(--night-card);
+  --shadow: none;
 }
 
+/* Dark sections */
+.dark {
+  --bg: var(--night);
+  --ink: #eaf3ef;
+  --mute: #9bb4b0;
+  --line: rgba(255, 255, 255, 0.12);
+  --card: var(--night-card);
+  --shadow: none;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Light sections */
+.light {
+  --bg: #f6f9f5;
+  --ink: #061b1d;
+  --mute: #4a6366;
+  --line: rgba(6, 27, 29, 0.12);
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(6, 27, 29, 0.06), 0 16px 36px -16px rgba(6, 27, 29, 0.2);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Visitor in dark mode: light sections become deep teal; dark stays dark. */
+@media (prefers-color-scheme: dark) {
+  .light {
+    --bg: #0a2326;
+    /* recreated inspo.html dark-mode flip */
+    --ink: #e8f1ee;
+    --mute: #9bb4b0;
+    --line: rgba(255, 255, 255, 0.1);
+    --card: #0e2d30;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  .dark {
+    --bg: var(--night);
+    --ink: #eaf3ef;
+    --mute: #9bb4b0;
+    --line: rgba(255, 255, 255, 0.12);
+    --card: var(--night-card);
+    --shadow: none;
+  }
+}
+
+/* Keep Tailwind's theme hooked to the same variables */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-lime: var(--lime);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ------------------------------ Reset ------------------------------ */
+
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  /* Offset for the sticky nav on in-page anchors */
+  scroll-padding-top: calc(var(--nav-height) + 12px + env(safe-area-inset-top, 0px));
+  background: var(--night);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  background: var(--night);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.08;
+}
+
+h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ------------------------------ Layout ------------------------------ */
+
+.w {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+section {
+  padding: var(--section-pad) 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Stage: dark container holding hero + wave ribbon + marquee strip */
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+}
+
+/* Skip link (visually hidden until focused) */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: -100px;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: var(--lime);
+  color: var(--lime-ink);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+}
+
+/* ------------------------------ Motion ------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

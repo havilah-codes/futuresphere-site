@@ -1,0 +1,57 @@
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  color: var(--ink);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+  min-height: 680px;
+  position: relative;
+}
+
+.lead {
+  font-size: 1.25rem;
+  max-width: 36ch;
+  margin: 24px 0 36px;
+}
+
+.mute {
+  color: var(--mute);
+}
+
+.cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.chip b {
+  color: var(--lime);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    min-height: 560px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}

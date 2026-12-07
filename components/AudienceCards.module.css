@@ -1,0 +1,105 @@
+.pil {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.pil article {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform var(--motion-base, 240ms) var(--ease-out, ease-out),
+    border-color var(--motion-base, 240ms) var(--ease-out, ease-out);
+}
+
+.icon {
+  width: 112px;
+  height: 112px;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+/* isometric cubes assemble on enter; hover float at different phases */
+.icon :global(.cube) {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-reveal, 600ms) var(--ease-out, ease-out),
+    transform var(--motion-reveal, 600ms) var(--ease-out, ease-out);
+  transition-delay: calc(var(--cube-i, 0) * 90ms);
+}
+
+html[data-motion="ready"] article[data-reveal]:not([data-in]) :global(.cube) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+html[data-motion="ready"] article[data-reveal][data-in] :global(.cube) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fs-cube-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pil article:hover :global(.cube) {
+    animation: fs-cube-float 3s ease-in-out infinite;
+  }
+
+  .pil article:hover :global(.cube):nth-child(2) {
+    animation-delay: -0.4s;
+  }
+
+  .pil article:hover :global(.cube):nth-child(3) {
+    animation-delay: -0.8s;
+  }
+}
+
+.pil p {
+  color: var(--mute);
+  flex: 1;
+}
+
+.lk {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pil article:hover {
+    transform: translateY(-4px); /* lift */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pil article {
+    transition: none;
+  }
+
+  .pil article:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .pil {
+    grid-template-columns: 1fr;
+  }
+}

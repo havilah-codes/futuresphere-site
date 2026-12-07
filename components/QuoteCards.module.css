@@ -1,0 +1,83 @@
+.qs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.qs blockquote {
+  margin: 0;
+  border-radius: 24px;
+  padding: 40px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #06282b;
+}
+
+.qs p {
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+  font-weight: 500;
+}
+
+.qs footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  color: inherit;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  padding: 0;
+}
+
+.av {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px dashed currentColor;
+  transform: scale(1);
+  transition: transform var(--motion-base, 240ms) var(--ease-out, ease-out);
+}
+
+.qs blockquote {
+  transition: transform var(--motion-base, 240ms) var(--ease-out, ease-out);
+}
+
+/* avatar scales in after the card */
+html[data-motion="ready"] blockquote[data-reveal]:not([data-in]) .av {
+  transform: scale(0.8);
+  opacity: 0;
+}
+
+html[data-motion="ready"] blockquote[data-reveal][data-in] .av {
+  transform: scale(1);
+  opacity: 1;
+  transition-delay: var(--motion-reveal, 600ms);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qs blockquote:hover {
+    transform: translateY(-4px); /* lift */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av,
+  .qs blockquote {
+    transition: none;
+  }
+
+  .qs blockquote:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .qs {
+    grid-template-columns: 1fr;
+  }
+}

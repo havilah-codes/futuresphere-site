@@ -1,0 +1,98 @@
+.news {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 48px;
+}
+
+.news article {
+  padding: 24px 24px 0 0;
+  position: relative;
+}
+
+/* hairline (draws left→right); replaces border-top */
+.news article::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 24px;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+  transform: scaleX(1);
+  transition: transform var(--motion-reveal, 600ms) var(--ease-out, ease-out);
+}
+
+/* lime dot */
+.news article::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  transform: scale(1);
+  transition: transform var(--motion-base, 240ms) var(--ease-pop, ease-out);
+}
+
+/* motion: draw + pop in sequence, when reveal system active */
+html[data-motion="ready"] article[data-reveal]:not([data-in])::after {
+  transform: scaleX(0);
+}
+
+html[data-motion="ready"] article[data-reveal][data-in]::after {
+  transform: scaleX(1);
+}
+
+html[data-motion="ready"] article[data-reveal]:not([data-in])::before {
+  transform: scale(0);
+}
+
+html[data-motion="ready"] article[data-reveal][data-in]::before {
+  transform: scale(1);
+}
+
+/* text fades up after dot; per-item stagger handled by `--reveal-delay`. */
+
+.news small {
+  color: var(--mute);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+
+.mute {
+  color: var(--mute);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news article::after,
+  .news article::before {
+    transition: none;
+    transform: none; /* `scaleX(1)` / `scale(1)` final */
+  }
+
+  .news article::after {
+    transform: scaleX(1);
+  }
+
+  .news article::before {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .news {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .news {
+    grid-template-columns: 1fr;
+  }
+}

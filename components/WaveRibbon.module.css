@@ -1,0 +1,73 @@
+/* Wrapper: horizontal mask fade at both sides; clipped at stage bottom. */
+.rb {
+  position: absolute;
+  right: -6%;
+  top: 0;
+  bottom: 0;
+  width: 78%;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  /* scroll parallax: whole layer moves up at ~0.12× scroll speed */
+  transform: translateY(var(--scroll-y, 0px));
+}
+
+/* SVG: fade in at the top only. */
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%);
+  mask-image: linear-gradient(180deg, transparent, #000 16%);
+}
+
+/* per-bundle: entrance reveal + transform composition layer */
+.bundle {
+  transform-box: view-box;
+}
+
+/* per-bundle slow drift; duration + phase set inline per bundle. */
+.drift {
+  animation: fs-drift ease-in-out infinite alternate;
+  /* per-bundle `animation-duration` / `animation-delay` set inline */
+}
+
+@keyframes fs-drift {
+  to {
+    transform: translate(14px, 18px);
+  }
+}
+
+/* per-bundle pointer parallax (±8px, per-bundle depth); transform composes. */
+.parallax {
+  transform: translate(var(--wp-x, 0px) var(--wp-y, 0px));
+}
+
+/* pause infinite loops when offscreen */
+.rb[data-paused="true"] .drift {
+  animation-play-state: paused;
+}
+
+/* Mobile: full width, ~50% opacity behind content. */
+@media (max-width: 900px) {
+  .rb {
+    width: 100%;
+    right: 0;
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none;
+  }
+
+  .rb {
+    transform: none;
+  }
+
+  .parallax {
+    transform: none;
+  }
+}

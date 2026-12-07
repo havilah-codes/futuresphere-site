@@ -1,0 +1,114 @@
+.imp {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.imp :global(.fs-impact-rays) {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(1100px, 130%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Rays draw out from centre; staggered by angle; scale (not length). */
+.imp :global(.ray) {
+  transform-origin: 400px 400px;
+  transform-box: view-box;
+  transform: scale(1);
+  transition: transform var(--motion-reveal, 600ms) var(--ease-out, ease-out);
+  transition-delay: var(--ray-delay, 0ms);
+}
+
+:global(html[data-motion="ready"]) .imp[data-reveal]:not([data-in]) :global(.ray) {
+  transform: scale(0);
+}
+
+:global(html[data-motion="ready"]) .imp[data-reveal][data-in] :global(.ray) {
+  transform: scale(1);
+}
+
+/* subtle breathing shimmer on alternating groups; 6s+; pause offscreen */
+@keyframes fs-shimmer {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+.imp :global(.rayEven) {
+  animation: fs-shimmer 6s ease-in-out infinite alternate;
+}
+
+.imp :global(.rayOdd) {
+  animation: fs-shimmer 6s ease-in-out infinite alternate reverse;
+  animation-delay: -3s;
+}
+
+.imp[data-paused="true"] :global(.rayEven),
+.imp[data-paused="true"] :global(.rayOdd) {
+  animation-play-state: paused;
+}
+
+.imp :global(.w) {
+  position: relative;
+}
+
+.heading {
+  max-width: 20ch;
+  margin: 0 auto;
+}
+
+.muted {
+  color: var(--mute);
+}
+
+.num {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 300px;
+}
+
+.num b {
+  display: block;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.num span {
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imp :global(.rayEven),
+  .imp :global(.rayOdd) {
+    animation: none;
+  }
+
+  .imp :global(.ray) {
+    transition: none;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .num {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  .num {
+    margin-top: 260px;
+  }
+}

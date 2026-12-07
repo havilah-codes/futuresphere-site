@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FutureSphere: Design Direction v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#8dc63f;--limeink:#0a2a10;--f:'Geist','Segoe UI',system-ui,-apple-system,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dk{--bg:#05181a;--ink:#eaf3ef;--mute:#9bb4b0;--line:rgba(255,255,255,.12);--card:#0b2427}
+.lt{--bg:#f6f9f5;--ink:#061b1d;--mute:#4a6366;--line:rgba(6,27,29,.12);--card:#fff;--sh:0 1px 2px rgba(6,27,29,.06),0 16px 36px -16px rgba(6,27,29,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lt{--bg:#0a2326;--ink:#e8f1ee;--mute:#9bb4b0;--line:rgba(255,255,255,.1);--card:#0e2d30;--sh:0 0 0 1px rgba(255,255,255,.04)}}
+:root[data-theme="dark"] .lt{--bg:#0a2326;--ink:#e8f1ee;--mute:#9bb4b0;--line:rgba(255,255,255,.1);--card:#0e2d30;--sh:0 0 0 1px rgba(255,255,255,.04)}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth;background:#05181a}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+section,footer{background:var(--bg);color:var(--ink)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.8rem,6.4vw,5.4rem);font-weight:600;letter-spacing:-.045em;line-height:1.02}
+h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:600;letter-spacing:-.035em;line-height:1.08}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:112px 0}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;font:500 1rem var(--f);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.bp{background:var(--lime);color:var(--limeink)}.bp:hover{background:#a0d655}
+.bo{border-color:var(--line);color:var(--ink);background:transparent}.bo:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.lk{color:var(--ink);text-underline-offset:4px;font-weight:500}
+.bar{background:#111;color:#fff;font-size:.8rem;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));text-align:center}
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(5,24,26,.72);border-bottom:1px solid rgba(255,255,255,.1);color:#eaf3ef}
+nav .w{display:flex;align-items:center;gap:8px;height:64px}
+.logo{font-weight:700;letter-spacing:-.03em;font-size:1.2rem;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:20px;height:20px;border-radius:50%;background:conic-gradient(from 200deg,#8dc63f,#0b4a4f,#8dc63f)}
+.nl{display:flex;gap:2px;margin-right:12px}
+.nl>a,.nl>div>button{padding:8px 12px;border-radius:8px;text-decoration:none;color:#9bb4b0;font:400 .95rem var(--f);background:none;border:0;cursor:pointer}
+.nl>a:hover,.nl>div>button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.dd{position:relative}.dm{display:none;position:absolute;top:100%;left:0;min-width:240px;background:#0b2427;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px}
+.dd.open .dm{display:block}.dm a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:#cfe1dc;font-size:.95rem}.dm a:hover{background:rgba(255,255,255,.07)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px;color:inherit;font:500 .95rem var(--f)}
+.hero{position:relative;z-index:1;padding:0}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;min-height:680px;position:relative}
+.hero p.lead{font-size:1.25rem;max-width:36ch;margin:24px 0 36px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:10px;align-items:center;margin-top:44px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:rgba(255,255,255,.04)}
+.chip b{color:var(--lime);font-weight:500}
+.stage{position:relative;overflow:hidden;background:#05181a}
+.rb{position:absolute;right:-6%;top:0;bottom:0;width:78%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+.rb svg{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%);mask-image:linear-gradient(180deg,transparent,#000 16%)}
+.drift{animation:dr 9s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(14px,18px)}}
+.logos{position:relative;z-index:1;padding:40px 0;color:var(--mute);border-bottom:1px solid var(--line)}
+.logos .w{display:flex;align-items:center;gap:32px;font-size:.92rem}
+.wl{flex:none}
+.mqw{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 78%,transparent)}
+.mq{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:mq 42s linear infinite}
+.mq li{white-space:nowrap;margin-right:64px;font-weight:600;font-size:1.2rem;letter-spacing:-.02em;color:#cfe1dc}
+.mqw:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.stmt{font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:600;letter-spacing:-.035em;line-height:1.2;max-width:26ch}
+.stmt span{color:var(--mute)}
+.pil{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.pil article{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.pil svg{width:112px;height:112px;margin:0 0 12px;color:var(--ink)}
+.pil p{color:var(--mute);flex:1}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:40px}
+.ft p{margin-bottom:12px;max-width:44ch}
+.feat{display:grid;grid-template-columns:5fr 7fr;gap:16px;padding:72px 0;border-top:1px solid var(--line)}.feat>.ft,.feat>.fl{grid-column:1/-1}.feat:first-of-type{border:0;padding-top:0}
+.pn{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:24px;box-shadow:var(--sh);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);min-height:260px}
+.fl{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;color:var(--mute);font-size:.95rem}
+.ph{border:1.5px dashed var(--line);border-radius:20px;background:color-mix(in srgb,var(--ink) 4%,transparent);display:grid;place-items:center;text-align:center;padding:16px;min-height:260px;color:var(--mute);font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px;margin-top:40px}.gal .ph{min-height:0}.gal .big{grid-column:span 2;grid-row:span 2}.gal .wide{grid-column:span 2}
+.av{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px dashed currentColor}
+.row{display:grid;grid-template-columns:170px 1fr 56px;gap:14px;align-items:center;font-size:.95rem;padding:9px 0}
+.row span:last-child{text-align:right;color:var(--mute)}
+.pb{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent)}.pb i{display:block;height:100%;background:var(--lime);border-radius:9px}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kan h4{margin:0 0 10px;font:500 .9rem var(--f);color:var(--mute)}
+.kan div div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:8px}
+.kan .h{border-color:var(--lime)}
+.chart{display:flex;align-items:flex-end;gap:12px;height:180px}
+.chart i{flex:1;background:linear-gradient(var(--lime),#0b4a4f);border-radius:8px 8px 2px 2px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slots button{height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 .95rem var(--f);cursor:pointer}
+.slots button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--limeink)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.imp{position:relative;overflow:hidden;text-align:center}
+.imp svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1100px,130%);opacity:.9}
+.imp .w{position:relative}
+.imp h2{max-width:20ch;margin:0 auto}
+.num{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:300px}
+.num b{display:block;font-size:clamp(2.2rem,4vw,3.4rem);letter-spacing:-.045em;font-weight:600;line-height:1.1}
+.num span{color:var(--mute);font-size:.95rem}
+.news{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px}
+.news article{border-top:1px solid var(--line);padding:24px 24px 0 0;position:relative}
+.news article::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.news small{color:var(--mute);display:block;margin-bottom:8px;font-size:.88rem}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qs blockquote{margin:0;border-radius:24px;padding:40px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;color:#06282b}
+.qs p{font-size:clamp(1.3rem,2.4vw,1.9rem);letter-spacing:-.025em;line-height:1.28;font-weight:500}
+.qs footer{display:flex;align-items:center;gap:14px;background:none;color:inherit;font-size:.95rem;opacity:.85}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+form{display:grid;gap:16px;margin-top:32px}
+label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+input,textarea{font:400 1rem var(--f);padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input:focus,textarea:focus{border-color:var(--lime);outline:3px solid color-mix(in srgb,var(--lime) 30%,transparent)}
+textarea{min-height:130px;resize:vertical}
+.err{color:#c0362c;font-size:.88rem;min-height:1.1em}
+.ok{background:var(--lime);color:var(--limeink);padding:12px 14px;border-radius:10px;font-weight:500}
+.info{display:grid;gap:20px;align-content:start}.info b{display:block;font-weight:500}.info p{color:var(--mute)}
+.map{aspect-ratio:16/10;border:1px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mute);font-size:.9rem}
+.close{text-align:center;padding:128px 0}.close h2{font-size:clamp(2.4rem,5.5vw,4.4rem);max-width:14ch;margin:0 auto 32px}.close .cta{justify-content:center}
+footer{padding:64px 0 40px;font-size:.95rem;border-top:1px solid var(--line)}
+.fc{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:32px;color:var(--mute)}
+.fc h3{font-size:.95rem;color:var(--ink);margin-bottom:12px}.fc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nw{display:flex;gap:8px}
+@media (max-width:900px){.hero .w{grid-template-columns:1fr;min-height:560px;padding-top:56px;padding-bottom:56px}.rb{width:100%;right:0;opacity:.5}.logos .w{flex-direction:column;align-items:flex-start;gap:14px}.mqw{width:100%}.pil,.ft,.ct,.qs,.feat{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal .big,.gal .wide{grid-column:span 2}.kan{grid-template-columns:1fr 1fr}.news{grid-template-columns:1fr 1fr;row-gap:32px}.num{grid-template-columns:1fr 1fr;gap:28px}.fc{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){section{padding:72px 0}.nl{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#05181a;padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.1);margin:0}nav.open .nl{display:flex}.dm{position:static;border:0;padding:0 0 0 12px}.burger{display:block}nav .bp{display:none}.row{grid-template-columns:110px 1fr 50px}.kan{grid-template-columns:1fr}.news{grid-template-columns:1fr}.fc{grid-template-columns:1fr}.num{margin-top:260px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.mq{animation:none}.mq{flex-wrap:wrap;width:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">Wireframe v3: dark and light sections. Dashed boxes are logo or image slots; quotes and dates are placeholders.</div>
+<nav id="nav"><div class="w">
+  <a class="logo" href="#top"><i></i>FutureSphere</a>
+  <div class="nl" id="nl">
+    <div class="dd"><button aria-expanded="false">Programs</button><div class="dm"><a href="#training">Digital skills training</a><a href="#incubation">Startup incubation</a><a href="#msme">MSME digitalisation</a><a href="#spaces">Office spaces</a></div></div>
+    <a href="#latest">Latest</a><a href="#stories">Stories</a><a href="#contact">Visit us</a>
+  </div>
+  <a class="btn bp" href="#contact" style="height:40px">Get started</a>
+  <button class="burger" id="bg" aria-expanded="false">Menu</button>
+</div></nav>
+
+<div class="stage dk"><div class="rb" aria-hidden="true"><svg viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="800"><stop offset="0" stop-color="#8dc63f"/><stop offset=".55" stop-color="#3fb6b0"/><stop offset="1" stop-color="#1d6f78"/></linearGradient><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter></defs><g class="drift" id="ribbon"></g></svg></div>
+<header class="hero dk" id="top" style="color:#eaf3ef">
+  <div class="w">
+    <div>
+      <h1>Learn the skills. Build the business.</h1>
+      <p class="lead mute">FutureSphere is Port Harcourt’s hub for digital training, startup incubation, small business tools and workspace.</p>
+      <div class="cta"><a class="btn bp" href="#paths">Choose your path</a><a class="btn bo" href="#latest">See what’s on</a></div>
+      <div class="chip"><b>Next cohort</b> Tech Bootcamp starts 18 January</div>
+    </div>
+  </div>
+</header>
+
+<div class="logos dk"><div class="w"><span class="wl">Working with</span><div class="mqw" aria-label="Partners: Impact Investors Foundation, NITDA, StartupSouth, SSEAN"><ul class="mq" aria-hidden="true"></ul></div></div></div></div>
+
+<section class="lt" id="paths"><div class="w">
+  <p class="stmt">A hub for people building with technology. <span>Training, incubation, digital tools for small businesses and workspace, all in one place.</span></p>
+  <div class="pil">
+    <article><svg viewBox="0 0 120 120" class="ic" data-c="0,0" aria-hidden="true"></svg><h3>For individuals</h3><p>Job-ready digital skills through hands-on, cohort-based training.</p><a class="lk" href="#training">Explore training</a></article>
+    <article><svg viewBox="0 0 120 120" class="ic" data-c="-22,14;22,14;0,-6" aria-hidden="true"></svg><h3>For startups</h3><p>Mentorship, community and workspace to take an idea to market.</p><a class="lk" href="#incubation">Explore incubation</a></article>
+    <article><svg viewBox="0 0 120 120" class="ic" data-c="-26,22;0,8;26,-6" aria-hidden="true"></svg><h3>For small businesses</h3><p>Practical digital tools that cut costs and bring in customers.</p><a class="lk" href="#msme">Explore digitalisation</a></article>
+  </div>
+</div></section>
+
+<section class="lt" style="padding-top:0"><div class="w">
+  <div class="feat" id="training"><div class="ft"><h2>Digital skills<br>training</h2><div><p class="mute">Small cohorts, real projects and career support, for beginners and working professionals.</p><a class="lk" href="#contact">Enrol now</a></div></div>
+    <div class="ph" role="img" aria-label="Photo placeholder"><span>Photo: trainees working at laptops</span></div><div class="pn"><div class="row"><span>Web development</span><div class="pb"><i style="width:82%"></i></div><span>12 wks</span></div><div class="row"><span>Data analysis</span><div class="pb"><i style="width:64%"></i></div><span>8 wks</span></div><div class="row"><span>Digital marketing</span><div class="pb"><i style="width:91%"></i></div><span>6 wks</span></div><div class="row"><span>Product design</span><div class="pb"><i style="width:47%"></i></div><span>10 wks</span></div></div>
+    <div class="fl"><span>Courses</span><span>Bootcamps</span><span>Certificates</span><span>Career support</span></div></div>
+  <div class="feat" id="incubation"><div class="ft"><h2>Startup<br>incubation</h2><div><p class="mute">Validate, build and launch with mentors, peers and a place to work.</p><a class="lk" href="#contact">Apply to join</a></div></div>
+    <div class="ph" role="img" aria-label="Photo placeholder"><span>Photo: founders in a workshop</span></div><div class="pn"><div class="kan"><div><h4>Idea</h4><div>Farm logistics app</div><div>Tutor marketplace</div></div><div><h4>Validate</h4><div class="h">Payments for market traders</div></div><div><h4>Build</h4><div>Clinic booking tool</div></div><div><h4>Launch</h4><div>Delivery startup</div></div></div></div>
+    <div class="fl"><span>Mentorship</span><span>Pitch days</span><span>Workspace</span><span>Investor access</span></div></div>
+  <div class="feat" id="msme"><div class="ft"><h2>MSME<br>digitalisation</h2><div><p class="mute">We help small and medium businesses adopt digital tools for sales, stock and payments.</p><a class="lk" href="#contact">Book a consultation</a></div></div>
+    <div class="ph" role="img" aria-label="Photo placeholder"><span>Photo: owner at a shop counter</span></div><div class="pn"><div class="chart" role="img" aria-label="Rising sales chart"><i style="height:28%"></i><i style="height:40%"></i><i style="height:36%"></i><i style="height:55%"></i><i style="height:68%"></i><i style="height:80%"></i><i style="height:96%"></i></div></div>
+    <div class="fl"><span>Online sales</span><span>Payments</span><span>Inventory</span><span>Visibility</span></div></div>
+  <div class="feat" id="spaces"><div class="ft"><h2>Office<br>spaces</h2><div><p class="mute">Flexible desks and rooms for focused work, meetings and events. Pick a time to try the booking flow.</p><a class="lk" href="#contact">Book a space</a></div></div>
+    <div class="ph" role="img" aria-label="Photo placeholder"><span>Photo: desks in use, with people</span></div><div class="pn" style="mask-image:none;-webkit-mask-image:none"><div class="slots" id="slots"><button>09:00</button><button>10:00</button><button disabled>11:00</button><button>12:00</button><button>13:00</button><button disabled>14:00</button><button>15:00</button><button>16:00</button></div><p class="mute" id="bk" style="margin-top:16px">Select a time slot.</p></div>
+    <div class="fl"><span>Hot desks</span><span>Meeting rooms</span><span>Event space</span></div></div>
+</div></section>
+
+<section class="dk imp"><svg viewBox="0 0 800 400" id="rays" aria-hidden="true"></svg><div class="w">
+  <h2>Skills, startups and small businesses, <span class="mute">growing together.</span></h2>
+  <div class="num"><div><b>2,000+</b><span>professionals trained</span></div><div><b>150+</b><span>startups supported</span></div><div><b>500+</b><span>MSMEs digitised</span></div><div><b>90%</b><span>placed in jobs</span></div></div>
+</div></section>
+
+<section class="lt" id="latest"><div class="w">
+  <h2>Latest from the hub</h2>
+  <div class="news">
+    <article><small>18 Jan 2026</small><h3>Tech Bootcamp begins</h3><p class="mute">Ages 10–15. Three months, hands-on coding.</p></article>
+    <article><small>Date to be confirmed</small><h3>Founders’ Clinic</h3><p class="mute">One-to-one sessions with mentors.</p></article>
+    <article><small>Date to be confirmed</small><h3>MSME Open Day</h3><p class="mute">See digital tools at work in real shops.</p></article>
+    <article><small>Date to be confirmed</small><h3>New incubation cohort</h3><p class="mute">Applications open soon.</p></article>
+  </div>
+</div></section>
+
+<section class="lt" id="inside" style="padding-top:0"><div class="w">
+  <h2>Inside the hub</h2>
+  <div class="gal">
+    <div class="ph big" role="img" aria-label="Photo placeholder"><span>Photo: a live training session (large, 1:1)</span></div>
+    <div class="ph" role="img" aria-label="Photo placeholder"><span>Photo: founders pitching</span></div>
+    <div class="ph" role="img" aria-label="Photo placeholder"><span>Photo: the workspace</span></div>
+    <div class="ph wide" role="img" aria-label="Photo placeholder"><span>Photo: community event (wide, 2:1)</span></div>
+  </div>
+</div></section>
+
+<section class="lt" id="stories" style="padding-top:0"><div class="w"><div class="qs">
+  <blockquote style="background:#8dc63f"><p>“I joined with no coding experience and had my first developer job within four months.”</p><footer><span class="av" role="img" aria-label="Portrait placeholder"></span>Name, role at company · Skills graduate</footer></blockquote>
+  <blockquote style="background:#bfe6df"><p>“The mentors made us test the idea before building it. That saved us months.”</p><footer><span class="av" role="img" aria-label="Portrait placeholder"></span>Name, startup name · Incubation cohort</footer></blockquote>
+</div></div></section>
+
+<section class="dk close"><div class="w"><h2>Built in Port Harcourt. Open to everyone.</h2><div class="cta"><a class="btn bp" href="#contact">Get started</a><a class="btn bo" href="#contact">Visit the hub</a></div></div></section>
+
+<section class="lt" id="contact"><div class="w ct">
+  <div><h2>Talk to us</h2><p class="mute" style="margin-top:12px">Questions about programs, services or spaces? We reply within two working days.</p>
+    <form id="f" novalidate>
+      <label>Name<input name="name" autocomplete="name"><span class="err" data-for="name"></span></label>
+      <label>Email<input name="email" type="email" autocomplete="email"><span class="err" data-for="email"></span></label>
+      <label>Message<textarea name="message"></textarea><span class="err" data-for="message"></span></label>
+      <button class="btn bp" style="justify-self:start" type="submit">Send message</button>
+      <div class="ok" id="ok" role="status" hidden>Message sent. We’ll reply within two working days.</div>
+    </form></div>
+  <div class="info"><div class="map">Embedded map: FutureSphere Hub</div>
+    <div><b>Address</b><p>FutureSphere BIHub, 2nd Floor, Matoris Place, Chief G U Ake Road, Eliozu, Port Harcourt</p></div>
+    <div><b>Call</b><p>+234 805 514 4776 · +234 706 717 3164</p></div><div><b>Email</b><p>hello@yourdomain.com</p></div></div>
+</div></section>
+
+<footer class="dk"><div class="w"><div class="fc">
+  <div><a class="logo" href="#top" style="color:var(--ink);margin-bottom:12px"><i></i>FutureSphere</a><p>Skills, tools and community for people and businesses going digital.</p></div>
+  <div><h3>Programs</h3><ul><li>Skills training</li><li>Incubation</li><li>MSME digitalisation</li><li>Office spaces</li></ul></div>
+  <div><h3>Contact</h3><ul><li>+234 805 514 4776</li><li>hello@yourdomain.com</li></ul></div>
+  <div><h3>Event news</h3><form class="nw" style="margin:0" onsubmit="return false"><input type="email" aria-label="Email" placeholder="Your email"><button class="btn bp" style="height:46px;padding:0 18px">Subscribe</button></form></div>
+</div><p class="mute" style="margin-top:40px">© 2026 FutureSphere Business &amp; Innovation Hub</p></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},N='http://www.w3.org/2000/svg';
+function el(p,t,a){var e=document.createElementNS(N,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+// ribbon
+var rb=$('#ribbon');el(rb,'path',{d:'M300 -60 C80 200 560 380 320 560 S190 760 300 880',stroke:'url(#rg)','stroke-width':90,fill:'none',opacity:.3,filter:'url(#bl)'});
+for(var r=0;r<5;r++){var b=r*190-60,ph=r*23;el(rb,'path',{d:'M'+(b+200)+' -60 C'+(b-20)+' 200 '+(b+420)+' 380 '+(b+220)+' 560 S'+(b+60)+' 760 '+(b+190)+' 880',stroke:'url(#rg)','stroke-width':70,fill:'none',opacity:.16,filter:'url(#bl)'});
+for(var i=0;i<36;i++){var o=i*3.2;el(rb,'path',{d:'M'+(b+130+o)+' -40 C'+(b-60+i*6+ph/3)+' 200 '+(b+330-i*4)+' 380 '+(b+150+i*2.6)+' 560 S'+(b-40+i*5)+' 760 '+(b+120+o)+' 860',stroke:'url(#rg)','stroke-width':1.2,fill:'none',opacity:(.1+i*.014)*(r%2?.8:1)})}}
+var P=['Impact Investors Foundation','NITDA','StartupSouth','SSEAN'],h='';for(var m=0;m<3;m++)P.forEach(function(n){h+='<li>'+n+'</li>'});$('.mq').innerHTML=h+h;
+// rays
+var ry=$('#rays');for(var j=0;j<150;j++){var a=Math.PI+Math.PI*j/149,r=Math.abs(Math.sin(j*12.9898)),r1=70,r2=110+r*240;el(ry,'line',{x1:400+Math.cos(a)*r1,y1:400+Math.sin(a)*r1,x2:400+Math.cos(a)*r2,y2:400+Math.sin(a)*r2,stroke:'#8dc63f','stroke-width':1.2,opacity:.15+r*.5,'stroke-linecap':'round'})}
+// isometric blocks
+function cube(s,cx,cy,k){var u=k*.87,h=k/2;[['M'+cx+' '+(cy-k)+' L'+(cx+u)+' '+(cy-h)+' L'+cx+' '+cy+' L'+(cx-u)+' '+(cy-h)+'Z',.12],['M'+(cx-u)+' '+(cy-h)+' L'+cx+' '+cy+' L'+cx+' '+(cy+k)+' L'+(cx-u)+' '+(cy+h)+'Z',0],['M'+(cx+u)+' '+(cy-h)+' L'+cx+' '+cy+' L'+cx+' '+(cy+k)+' L'+(cx+u)+' '+(cy+h)+'Z',.06]].forEach(function(p){el(s,'path',{d:p[0],fill:'currentColor','fill-opacity':p[1],stroke:'currentColor','stroke-width':1.5,'stroke-linejoin':'round'})})}
+$$('.ic').forEach(function(s){s.dataset.c.split(';').forEach(function(p){var q=p.split(',');cube(s,60+ +q[0],58+ +q[1],26)})});
+// nav
+var nav=$('#nav'),bg=$('#bg');bg.onclick=function(){bg.setAttribute('aria-expanded',nav.classList.toggle('open'))};
+$$('#nl a').forEach(function(a){a.onclick=function(){nav.classList.remove('open')}});
+var dd=$('.dd'),db=$('.dd button');db.onclick=function(e){e.stopPropagation();db.setAttribute('aria-expanded',dd.classList.toggle('open'))};
+document.onclick=function(){dd.classList.remove('open');db.setAttribute('aria-expanded','false')};
+// slots
+var sl=$$('#slots button');sl.forEach(function(b){b.setAttribute('aria-pressed','false');b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';sl.forEach(function(x){x.setAttribute('aria-pressed','false')});
+if(!on){b.setAttribute('aria-pressed','true');$('#bk').textContent='Desk held for '+b.textContent+'. Confirm in the booking form.'}else $('#bk').textContent='Select a time slot.'}});
+// form
+var f=$('#f');f.onsubmit=function(e){e.preventDefault();var ok=true;$('#ok').hidden=true;
+['name','email','message'].forEach(function(n){var v=f.elements[n].value.trim(),m='';if(!v)m='Enter your '+n+'.';else if(n==='email'&&!/^\S+@\S+\.\S+$/.test(v))m='Enter an email like name@example.com.';$('[data-for="'+n+'"]').textContent=m;if(m)ok=false});
+if(ok){f.reset();$('#ok').hidden=false}};
+})();
+</script>
+</body></html>

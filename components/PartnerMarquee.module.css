@@ -1,0 +1,89 @@
+.logos {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
+  /* transparent: the WaveRibbon runs through, ending at this bottom border */
+}
+
+.logos :global(.w) {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 0.92rem;
+}
+
+.label {
+  flex: none;
+}
+
+.mqw {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 78%, transparent);
+}
+
+.mq {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: fs-marquee 42s linear infinite;
+}
+
+.mq li {
+  white-space: nowrap;
+  margin-right: 64px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: #cfe1dc;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  /* keep brand logos readable on dark teal */
+  max-width: 160px;
+}
+
+.mqw:hover .mq {
+  animation-play-state: paused;
+}
+
+.mqw[data-paused="true"] .mq {
+  animation-play-state: paused;
+}
+
+@keyframes fs-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .logos :global(.w) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .mqw {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}

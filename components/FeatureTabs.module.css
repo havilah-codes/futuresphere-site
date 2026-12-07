@@ -1,0 +1,87 @@
+/* `.pn` — faded visual / info panel */
+.pn {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  min-height: 260px;
+}
+
+.pn.fade {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+
+.body {
+  color: var(--mute);
+  margin: 0;
+}
+
+.points {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--mute);
+  display: grid;
+  gap: 6px;
+}
+
+.points li {
+  font-size: 0.95rem;
+}
+
+/* `.fl` — feature row rendered as tabs */
+.fl {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.fl button {
+  /* looks like the nav links: quiet resting chip + hover wash */
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.fl button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.fl button.active,
+.fl button[aria-selected="true"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-color: var(--lime);
+}
+
+.fl button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl button {
+    transition: none;
+  }
+}

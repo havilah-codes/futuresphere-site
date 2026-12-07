@@ -1,0 +1,48 @@
+.nw {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.nw input {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+}
+
+.nw input:focus {
+  border-color: var(--lime);
+  outline: 3px solid color-mix(in srgb, var(--lime) 30%, transparent);
+  outline-offset: 0;
+}
+
+.btn {
+  height: 46px;
+  padding: 0 18px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: var(--lime-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

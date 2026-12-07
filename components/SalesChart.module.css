@@ -1,0 +1,32 @@
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 180px;
+}
+
+.chart i {
+  flex: 1;
+  background: linear-gradient(var(--lime), #0b4a4f);
+  border-radius: 8px 8px 2px 2px;
+  transform: scaleY(1);
+  transform-origin: bottom;
+  transition: transform var(--motion-reveal, 600ms) var(--ease-out, ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms); /* staggered 70ms */
+}
+
+/* `.pn` reveal `[data-in]`. */
+html[data-motion="ready"] [data-reveal]:not([data-in]) .chart i {
+  transform: scaleY(0);
+}
+
+html[data-motion="ready"] [data-reveal][data-in] .chart i {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart i {
+    transition: none;
+    transform: scaleY(1);
+  }
+}

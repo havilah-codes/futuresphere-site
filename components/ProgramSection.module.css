@@ -1,0 +1,79 @@
+.program {
+  border-top: 1px solid var(--line);
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.first {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.last {
+  padding-bottom: 112px;
+}
+
+/* `.feat` — two-column grid; `.ft` + `.fl` span full width. */
+.program > :global(.w) {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 16px;
+}
+
+.ft {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+.ft p {
+  margin-bottom: 12px;
+  max-width: 44ch;
+}
+
+.mute {
+  color: var(--mute);
+}
+
+.lk {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+
+/* `.ph` — photo slot (dashed placeholder when empty; real photo when `.photo`) */
+.ph {
+  border: 1.5px dashed var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  min-height: 260px;
+  color: var(--mute);
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.ph.photo {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--card);
+  padding: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .program > :global(.w) {
+    grid-template-columns: 1fr;
+  }
+
+  .ft {
+    grid-template-columns: 1fr;
+  }
+}
